@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Scrabble des Licornes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Écran d'accueil -->
+        <div class="screen" id="start-screen">
+            <div class="logo">
+                <i class="fas fa-rainbow"></i>
+                <h1>Scrabble des Licornes</h1>
+            </div>
+            <div class="scoring-info">
+                <p><strong>Comment gagner des points ?</strong></p>
+                <p>🔤 Chaque lettre du mot = <strong>10 pts</strong></p>
+                <p>⏱️ Bonus temps = jusqu'à <strong>10 pts</strong> supplémentaires</p>
+                <p>🎟️ Golden Ticket offert si tu termines la partie !</p>
+            </div>
+            <div class="menu-buttons">
+                <button class="btn play-btn" id="play-btn">Jouer</button>
+                <button class="btn how-to-play-btn" id="how-to-play-btn">Comment jouer</button>
+                <div class="sound-toggle">
+                    <input type="checkbox" id="sound-toggle" checked>
+                    <label for="sound-toggle">Son</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Écran de jeu -->
+        <div class="screen hidden" id="game-screen">
+            <div class="game-header">
+                <div class="score-container">
+                    <span>Score: <span id="score">0</span></span>
+                    <span class="tickets">🎟️ <span id="tickets">0</span></span>
+                </div>
+                <div class="hearts-container" id="hearts">
+                    <i class="fas fa-heart"></i>
+                    <i class="fas fa-heart"></i>
+                    <i class="fas fa-heart"></i>
+                    <i class="fas fa-heart"></i>
+                </div>
+            </div>
+            
+            <div class="difficulty-display">
+                <span id="current-difficulty">Facile</span>
+                <div class="progress-container">
+                    <div class="progress-bar" id="difficulty-progress"></div>
+                </div>
+            </div>
+
+            <div class="game-content">
+                <div class="timer-container">
+                    <div class="timer-text">
+                        <span id="time-left">15.0</span>s
+                    </div>
+                    <div class="timer-bar">
+                        <div class="timer-progress"></div>
+                    </div>
+                </div>
+                
+                <div class="word-display" id="word-display">
+                    <!-- Les emplacements des lettres du mot seront générés ici -->
+                </div>
+                
+                <div class="tiles-container" id="tiles-container">
+                    <!-- Les tuiles de lettres seront générées ici -->
+                </div>
+
+                <button class="btn validate-btn" id="validate-btn">Valider</button>
+            </div>
+        </div>
+
+        <!-- Écran de fin de partie -->
+        <div class="screen hidden" id="end-screen">
+            <h2>Partie terminée !</h2>
+            <div class="final-score">
+                <p>Score final: <span id="final-score">0</span></p>
+                <p>Tickets gagnés: <span id="final-tickets">0</span> 🎟️</p>
+            </div>
+            <div class="end-buttons">
+                <button class="btn play-again-btn" id="play-again-btn">Rejouer</button>
+                <button class="btn menu-btn" id="menu-btn">Menu</button>
+            </div>
+        </div>
+
+        <!-- Modal Comment jouer -->
+        <div class="modal hidden" id="how-to-play-modal">
+            <div class="modal-content">
+                <h2>Comment jouer</h2>
+                <ul class="instructions">
+                    <li>1. Forme des mots avec les lettres disponibles</li>
+                    <li>2. Place les lettres dans les emplacements vides</li>
+                    <li>3. Valide avant la fin du temps !</li>
+                    <li>4. Gagne des points et des tickets à chaque mot trouvé</li>
+                    <li>5. Attention, tu n'as que 4 vies !</li>
+                </ul>
+                <button class="btn close-modal-btn" id="close-modal-btn">J'ai compris !</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>
